@@ -1,0 +1,7 @@
+{
+    "meta":  {
+                 "title":  "Project milestones",
+                 "description":  "Project milestones: two-level boards (projects and session tasks) with waiting for the user, stale-plan reminders, an optional stale-plan tool lock and a plugin settings page. Projects and session tasks support optional effort estimates editable in the panel; projects are cross-conversation shared memory for goal, summary, next actions, decisions, blockers, files and completion results.",
+                 "detail":  "docs/DETAIL.md"
+             }
+}

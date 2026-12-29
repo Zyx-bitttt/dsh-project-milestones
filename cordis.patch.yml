@@ -1,0 +1,6 @@
+- insert:
+    - id: project-milestones
+      name: dsh-project-milestones
+      config:
+        dataDir: ''
+        holdOpenProject: true
