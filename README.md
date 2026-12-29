@@ -94,4 +94,10 @@ v0.7.0 起内置了原「计划步骤」（dsh-plan-steps）的执行约束：�
 
 ## 安装
 
-在工作区目录 `C:\D\ai\output\project-milestones` 下，用插件管理器 `install_bundle` 指向该绝对路径。重启/重载后可见左栏「项目里程碑」入口。
+**方式一 · 从 GitHub 安装（推荐）**：
+
+```sh
+dsh plugin add github:Zyx-bitttt/dsh-project-milestones
+```
+
+**方式二 · 本地 link 开发**：把仓库 clone 到任意目录后，在插件管理器里用 `install_bundle` 指向该目录（link 安装时客户端半需从 npm/GitHub 安装，浏览器才能取到 `client.js`）。安装后重启/重载，可见左栏「项目里程碑」入口。
