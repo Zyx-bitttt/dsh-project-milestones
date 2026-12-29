@@ -37,7 +37,7 @@
 
 ## 生命周期
 
-- **会话任务**绑定自己的会话：会话归档（`workspace/session-archived`）或永久删除（`workspace/session-deleted`）时，插件自动删除该会话的任务（删除时也清理其项目绑定），卡片关闭；其他会话与所有项目不受影响。启动时及活动期间按 `$DSH_HOME/storages/workspace.json` 的归档集合补充清理遗漏；已归档的会话不能被补录、不显示在补录列表。取消归档不恢复任务。
+- **会话任务**绑定自己的会话：会话归档（`workspace/session-archived`）、移入回收站（`$DSH_HOME/session-trash/` 下按 `<UTC时间戳>-<编码会话目录段>` 命名的目录）或永久删除（`workspace/session-deleted`）时，插件自动删除该会话的任务（永久删除时也清理其项目绑定），卡片关闭；其他会话与所有项目不受影响。启动/面板轮询/活动期间按 `$DSH_HOME/storages/workspace.json` 的归档集合与 `session-trash/` 目录补充清理遗漏；`api-session/removed` 只触发核验式清扫，不直接删除任务。已归档或在回收站的会话不能被补录、不显示在补录列表。取消归档或从回收站恢复不恢复任务。
 - **项目**只由用户在面板点击并二次确认（`POST /project-milestones/lifecycle`，需同源头与确认信息），或用户在对话里明确指示 AI 调用 `project_close`（`confirmed=true` 并记录确认原话）后关闭。完成 100% 不会触发关闭。关闭后 plan/签核被拒绝、保留可读，并写入 `closedAt` / `closedBy` / `closeConfirmed` 和历史；`project_reopen` 或面板「重新打开」可恢复。关闭不动任何会话、归档状态或项目绑定。
 
 ## 数据
